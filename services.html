@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Somclete Technologies Services - Solar panel installations, inverters, CCTV, energy consulting, solar street lights, sumo pump, and more.">
+  <title>Our Services | Somclete Technologies</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --sun: #FFB300;
+      --lemon: #F6C85F;
+      --light: #FFF7D6;
+      --green: #1E7A4B;
+      --dark: #0f1720;
+      --muted: #f3f5f4;
+      --max-width: 1200px;
+    }
+
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      color:var(--dark);
+      background: linear-gradient(135deg, var(--light), #ffffff);
+      line-height:1.7;
+    }
+    a {text-decoration:none; color:inherit;}
+    img {max-width:100%; display:block;}
+    .container {max-width:var(--max-width); margin:auto; padding:0 1rem;}
+
+    /* NAV */
+    header {position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); z-index: 1000; border-bottom: 1px solid #eee;}
+    nav {display:flex; justify-content:space-between; align-items:center; padding:1rem;}
+    .logo-box {display:flex; align-items:center; gap:10px;}
+    .logo-box img {width:40px;}
+    nav h2 {color: var(--green); font-weight:700;}
+    nav ul {list-style:none; display:flex; gap:1rem;}
+    nav a {
+      font-weight:600; color:var(--green); padding:0.5rem 0.8rem;
+      border-radius:8px; transition: all 0.3s ease;
+    }
+    nav a:hover {background: var(--green); color:#fff;}
+    .menu {display:none;}
+
+    /* HERO */
+    .services-hero {
+      height: 55vh;
+      background: linear-gradient(135deg, var(--green), var(--sun));
+      color:#fff;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      text-align:center; padding:2rem; position:relative; overflow:hidden;
+    }
+    .services-hero h1 {
+      font-size:2.8rem;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      animation: fadeInDown 1.5s ease;
+    }
+    .services-hero p {
+      max-width:700px;
+      margin-top:1rem;
+      font-size:1.1rem;
+      animation: fadeInUp 2s ease;
+    }
+    @keyframes fadeInDown {0%{opacity:0;transform:translateY(-30px);}100%{opacity:1;transform:translateY(0);}}
+    @keyframes fadeInUp {0%{opacity:0;transform:translateY(30px);}100%{opacity:1;transform:translateY(0);}}
+
+    /* Dynamic Button*/
+    .dynamic-btn{
+      margin-top:1.5rem;
+      padding:0.9rem 1.7rem; 
+      border:none; 
+      border-radius:50px; 
+      font-weight:bold; 
+      color:#fff; 
+      cursor:pointer; 
+      background:var(--sun);
+      background-size: 600% 600%;
+      animation: gradientFlash 3s ease infinite, scalePulse 2s ease-in-out infinite;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+      transition: all 0.3s ease;
+    }
+    .dynamic-btn:hover{
+      background: var(--green);
+      color:#fff;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      transform: scale(1.1);
+    }
+    @keyframes gradientFlash{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    @keyframes scalePulse{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+    }
+
+    /* SERVICES GRID */
+    .services-section {
+      padding:4rem 1rem;
+    }
+    .services-section h2 {
+      text-align:center; font-size:2.5rem; margin-bottom:2rem; color:var(--green);
+    }
+    .services-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap:2rem;
+    }
+
+    /* FLIP CARD */
+    .flip-card {
+      perspective:1000px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position:relative;
+      width:100%; height:380px;
+      transition:transform 0.8s ease, scale 0.8s ease;
+      transform-style:preserve-3d;
+    }
+    .flip-card:hover .flip-inner {
+      transform:rotateY(180deg) scale(1.05);
+    }
+    .flip-card.auto-flip .flip-inner {
+      transform:rotateY(180deg) scale(1.05);
+    }
+    .flip-front, .flip-back {
+      position:absolute;
+      width:100%; height:100%;
+      backface-visibility:hidden;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    }
+    .flip-front {
+      background:#fff;
+    }
+    .flip-front img {
+      width:100%; height:100%; object-fit:cover;
+      transition: transform 0.5s ease;
+    }
+    .flip-front:hover img {transform:scale(1.1);}
+    .flip-back {
+      background: linear-gradient(135deg, var(--lemon), var(--sun));
+      color:#fff;
+      transform:rotateY(180deg);
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      padding:1.5rem;
+      text-align:center;
+    }
+    .flip-back h3 {margin-bottom:1rem; font-size:1.5rem;}
+    .flip-back p {font-size:0.95rem; margin-bottom:1rem;}
+
+    /* Button */
+    .btn {
+      display:inline-block;
+      padding:0.6rem 1.2rem;
+      background:var(--green);
+      color:#fff;
+      border-radius:8px;
+      font-weight:600;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background:#145c36;
+      transform:translateY(-3px);
+    }
+
+    /* FOOTER */
+    footer{background:var(--dark); color:#fff; padding:2rem 1rem; text-align:center;}
+    footer .footer-links{margin:1rem 0; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;}
+    footer a{color:#fff; transition:0.3s; padding:0.5rem 1rem; border-radius:5px;}
+    footer a:hover{background: var(--yellow); color:var(--dark); transform:scale(1.1);}
+    .socials{margin-top:1rem; display:flex; justify-content:center; gap:1rem;}
+    .socials a{font-size:1.5rem;}
+
+    @media(max-width:768px){
+      nav ul {flex-direction:column; position:absolute; top:60px; right:10px; background:#fff; display:none; padding:1rem;}
+      nav ul.show {display:flex;}
+      .menu {display:block; cursor:pointer;}
+      .services-hero h1 {font-size:2rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <nav>
+      <div class="logo-box">
+        <img src="images/somclete technologies logo.jpg" alt="Logo">
+        <h2>Somclete Technologies</h2>
+      </div>
+      <div class="menu" onclick="toggleMenu()">☰</div>
+      <ul id="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="about.html#about">About</a></li>
+        <li><a href="services.html#services" style="background:var(--green);color:#fff;">Services</a></li>
+        <li><a href="contact.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="services-hero">
+    <h1>Our Services</h1>
+    <p>Explore the wide range of renewable energy and security solutions Somclete Technologies offers.</p>
+    <!-- Dynamic Button added -->
+    <a href="contact.html#contact" class="dynamic-btn">Contact Us</a>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="services-section container">
+    <h2>What We Offer</h2>
+    <div class="services-grid">
+  
+      <!-- Card 1 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/som 5.jpg" alt="Solar Panel Installation"></div>
+          <div class="flip-back">
+            <h3>Solar Panel Installation</h3>
+            <p>We provide professional installation of solar panels tailored for homes, offices, and industries.</p>
+            <a href="https://wa.me/2349132421387?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote%20on%20Solar%20Panel%20Installation." class="btn" target="_blank">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/my 4.jpg" alt="Inverter Installation"></div>
+          <div class="flip-back">
+            <h3>Inverter & Battery</h3>
+            <p>Durable inverter and battery installations for uninterrupted 24/7 power supply.</p>
+            <a href="https://wa.me/2349132421387?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote%20on%20Inverter%20and%20Battery%20Installation." class="btn" target="_blank">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/my 1.jpg" alt="CCTV Installation"></div>
+          <div class="flip-back">
+            <h3>CCTV Installation</h3>
+            <p>Secure your environment with our high-definition CCTV camera setup and monitoring systems.</p>
+            <a href="https://wa.me/2349132421387?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote%20on%20CCTV%20Installation." class="btn" target="_blank">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/my 3.jpg" alt="Solar for Sumo Pump"></div>
+          <div class="flip-back">
+            <h3>Solar for Sumo Pump</h3>
+            <p>Reliable solar-powered pumping solutions for irrigation and water supply needs.</p>
+            <a href="https://wa.me/2349132421387?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote%20on%20Solar%20for%20Sumo%20Pump." class="btn" target="_blank">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/my 2.jpg" alt="Camera Configuration"></div>
+          <div class="flip-back">
+            <h3>Camera Configuration</h3>
+            <p>Expert configuration of security cameras for maximum coverage and performance.</p>
+            <a href="https://wa.me/2349132421387?text=Hello%2C%20I%20would%20like%20to%20get%20a%20quote%20on%20Camera%20Configuration." class="btn" target="_blank">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/my 5.jpg" alt="Energy Consultant"></div>
+          <div class="flip-back">
+            <h3>Energy Consultant</h3>
+            <p>We assess your energy needs and design innovative solar solutions that reduce costs and maximize efficiency.</p>
+            <a href="https://wa.me/2349132421387?text=Hello%2C%20I%20would%20like%20to%20speak%20with%20an%20Energy%20Consultant." class="btn" target="_blank">Get a Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- FOOTER -->
+  <footer>
+    <p>© <span id="year"></span> Somclete Technologies. Powered by Renewable Energy.</p>
+    <div class="footer-links">
+      <a href="index.html#home">Home</a>
+      <a href="about.html#about">About</a>
+      <a href="services.html#services">Services</a>
+      <a href="contact.html#contact">Contact</a>
+    </div>
+    <div class="socials">
+      <a href="https://x.com/somcletetech?t=IXe3TEoZNfLHE3na4wXrIw&s=09"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.tiktok.com/@somecletetechnologies?_t=ZS-903NqR8C0ig&_r=1"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('show');
+    }
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    const cards = document.querySelectorAll('.flip-card');
+    let current = 0;
+    function autoFlip() {
+      cards.forEach(c => c.classList.remove('auto-flip'));
+      cards[current].classList.add('auto-flip');
+      current = (current + 1) % cards.length;
+    }
+    setInterval(autoFlip, 3000);
+    cards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.classList.remove('auto-flip');
+      });
+    });
+
+     // Footer year
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>

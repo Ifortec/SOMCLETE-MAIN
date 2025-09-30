@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Somclete Technologies - Solar solutions in Nigeria. Solar panels, inverters, batteries, street lights, CCTV, and renewable energy consulting.">
+  <title>Somclete Technologies | Power Your World with Solar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --green: #1E7A4B;
+      --yellow: #FFB300;
+      --lemon: #ccff33;
+      --light: #FFF7D6;
+      --dark: #0f1720;
+      --muted: #f3f5f4;
+      --max-width: 1200px;
+    }
+
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {font-family: 'Poppins', 'Segoe UI', Arial, sans-serif; color:var(--dark); background:#ffffff; line-height:1.6;}
+    a {text-decoration:none; color:inherit;}
+    img {max-width:100%; display:block;}
+    .container {max-width:var(--max-width); margin:auto; padding:0 1rem;}
+
+    /* PRELOADER */
+    #splash {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, var(--yellow), var(--green));
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      display: flex; justify-content: center; align-items: center;
+      flex-direction: column;
+      z-index: 9999; color: #fff; text-align: center; overflow: hidden;
+    }
+    @keyframes gradientShift {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+    .slideshow {position: absolute; inset: 0; overflow: hidden; z-index: -1;}
+    .slideshow img {position: absolute; top:50%; left:50%; width:100%; height:100%; object-fit:cover; transform:translate(-50%,-50%) scale(1.2); opacity:0; animation: slideShow 20s infinite;}
+    .slideshow img:nth-child(1){animation-delay:0s;}
+    .slideshow img:nth-child(2){animation-delay:5s;}
+    .slideshow img:nth-child(3){animation-delay:10s;}
+    .slideshow img:nth-child(4){animation-delay:15s;}
+    @keyframes slideShow {0%{opacity:0;}10%{opacity:1;transform:translate(-50%,-50%) scale(1);}25%{opacity:1;}35%{opacity:0;}100%{opacity:0;}}
+    #splash .logo {width:120px;margin-bottom:1rem; animation: floatLogo 3s ease-in-out infinite;}
+    @keyframes floatLogo {0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+    #splash h1{font-size:2rem;margin-bottom:1rem;}
+    #enterBtn{padding:1rem 2.5rem; background: var(--green); border:none; border-radius:50px; color:#fff; font-weight:bold; cursor:pointer; transition:0.4s; animation:pulseBtn 2s infinite;}
+    #enterBtn:hover{background: var(--yellow); color:var(--dark); transform:scale(1.05);}
+    @keyframes pulseBtn {0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.7);}50%{box-shadow:0 0 20px 10px rgba(255,255,255,0.2);}}
+
+    /* NAV */
+    header{position:sticky; top:0; background: rgba(255,255,255,0.95); backdrop-filter:blur(6px); z-index:1000; border-bottom:1px solid #eee;}
+    nav{display:flex; justify-content:space-between; align-items:center; padding:1rem;}
+    .logo-box{display:flex; align-items:center; gap:10px;}
+    .logo-box img{width:40px;}
+    nav h2{color: var(--green); font-weight:700;}
+    nav ul{list-style:none; display:flex; gap:1rem;}
+    nav a{font-weight:600; color:var(--green); padding:0.5rem 0.8rem; border-radius:8px; transition: all 0.3s ease;}
+    nav a:hover{background: var(--green); color:#fff;}
+    .menu{display:none;}
+
+    /* HERO */
+    .hero{height:90vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:2rem; color:#fff; position:relative; overflow:hidden;}
+    .hero-bg{position:absolute; inset:0; z-index:-1;}
+    .hero-bg img{position:absolute; top:50%; left:50%; width:100%; height:100%; object-fit:cover; transform:translate(-50%,-50%); opacity:0; animation: heroSlide 12s infinite linear;}
+    .hero-bg img:nth-child(1){animation-delay:0s;}
+    .hero-bg img:nth-child(2){animation-delay:6s;}
+    @keyframes heroSlide{0%{opacity:0;}10%,45%{opacity:1;}55%,100%{opacity:0;}}
+
+    /* HERO HEADING Typing Effect */
+    .type-hero{
+      font-size:2.8rem; 
+      margin-bottom:1rem; 
+      font-weight:900;
+      text-shadow:0 0 15px rgba(0,0,0,0.8), 0 0 25px rgba(0,0,0,0.6);
+      border-right: 3px solid #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      animation: blinkCursor 0.8s infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 50% { border-color: #fff; }
+      51%, 100% { border-color: transparent; }
+    }
+
+    /* HERO TEXT */
+    .hero p{
+      position: relative;
+      max-width:700px;
+      margin-bottom:1.5rem;
+      font-size:1.4rem;
+      font-weight:800;
+      line-height:1.6;
+      color:#fff;
+      background:rgba(0,0,0,0.55);
+      padding:1rem 1.5rem;
+      border-radius:10px;
+      text-shadow:0 2px 4px rgba(0,0,0,0.9);
+      overflow: hidden;
+    }
+    .hero p::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+      animation: flashLine 3s infinite;
+    }
+    @keyframes flashLine {
+      0% { left: -100%; }
+      50% { left: 100%; }
+      100% { left: 100%; }
+    }
+
+    /* Dynamic Button */
+    .dynamic-btn{
+      padding:0.9rem 1.7rem; 
+      border:none; 
+      border-radius:50px; 
+      font-weight:bold; 
+      color:#fff; 
+      cursor:pointer; 
+      background:var(--yellow);
+      background-size: 600% 600%;
+      animation: gradientFlash 3s ease infinite, scalePulse 2s ease-in-out infinite;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+      transition: all 0.3s ease;
+    }
+    .dynamic-btn:hover{
+      background: var(--green);
+      color:#fff;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      transform: scale(1.1);
+    }
+    @keyframes gradientFlash{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    @keyframes scalePulse{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+    }
+
+    /* ========== SECTION GLOBALS ========== */
+    section{padding:2rem 1rem;}
+    h2.section-title{text-align:center; font-size:2rem; margin-bottom:1rem; color:var(--green);}
+
+    /* ABOUT PREVIEW */
+    .about-preview{display:flex; justify-content:center; align-items:center; position: relative;}
+    .about-preview .text-content {
+      animation: fadeInMove 2s ease forwards;
+      transform: translateY(20px);
+      opacity: 0;
+      max-width: 800px;
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.1); /* Slight transparent background */
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    @keyframes fadeInMove {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .about-preview p {
+      margin-bottom: 1rem;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700; /* Bold and clear text */
+      position: relative;
+      overflow: hidden;
+      animation: textMove 10s infinite linear; /* Slow movement */
+    }
+    .about-preview p span {
+      display: inline-block;
+      font-weight: 700; /* Bold and clear text */
+    }
+    @keyframes textMove {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-5%); }
+      100% { transform: translateX(0); }
+    }
+    .about-preview .dynamic-btn { margin: 0 auto; display: block; width: fit-content; }
+
+    /* SERVICES GRID */
+    .services-section {
+      padding:2rem 1rem;
+    }
+    .services-section h2 {
+      text-align:center; font-size:2.5rem; margin-bottom:1rem; color:var(--green);
+    }
+    .services-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap:2rem;
+      justify-items: center;
+    }
+    .services-all-btn { text-align: center; margin-top: 2rem; }
+
+    /* FLIP CARD */
+    .flip-card {
+      perspective:1000px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+    }
+    .flip-inner {
+      position:relative;
+      width:100%; height:380px;
+      transition:transform 0.8s ease, scale 0.8s ease;
+      transform-style:preserve-3d;
+    }
+    .flip-card.auto-flip .flip-inner {
+      transform:rotateY(180deg) scale(1.05);
+    }
+    .flip-front, .flip-back {
+      position:absolute;
+      width:100%; height:100%;
+      backface-visibility:hidden;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    }
+    .flip-front {
+      background:#fff;
+    }
+    .flip-front img {
+      width:100%; height:100%; object-fit:cover;
+      transition: transform 0.5s ease;
+    }
+    .flip-front:hover img {transform:scale(1.1);}
+    .flip-back {
+      background: linear-gradient(135deg, var(--green), var(--yellow));
+      color:#fff;
+      transform:rotateY(180deg);
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      padding:1.5rem;
+      text-align:center;
+    }
+    .flip-back h3 {margin-bottom:1rem; font-size:1.5rem;}
+
+    /* TESTIMONIALS */
+    .testimonials{padding:2rem 1rem; text-align:center; background:linear-gradient(135deg, var(--green), var(--yellow)); color:#fff;}
+    .testimonials h2{margin-bottom:1rem;}
+    .testimonial{
+      display:none; font-style:italic; animation: fadeInMove 2s ease forwards; 
+      background:rgba(0,0,0,0.3); padding:1.5rem; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.2); margin-bottom:1rem;
+      transform:translateY(20px);
+    }
+    .testimonial.active{display:block;}
+    @keyframes fadeInMove{
+      0%{opacity:0; transform:translateY(20px);}
+      100%{opacity:1; transform:translateY(0);}
+    }
+    .stats{display:flex; justify-content:center; gap:1rem; margin-top:1rem; flex-wrap:wrap;}
+    .stat{text-align:center; border-radius:12px; padding:1.5rem 2rem; background:rgba(0,0,0,0.6); color:#fff; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+    .stat i{font-size:2rem; margin-bottom:0.3rem;}
+    .stat h3{font-size:1.8rem; margin:0.5rem 0;}
+    .stat p{font-weight:600;}
+
+   /* FOOTER */
+    footer{background:var(--dark); color:#fff; padding:2rem 1rem; text-align:center;}
+    footer .footer-links{margin:1rem 0; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;}
+    footer a{color:#fff; transition:0.3s; padding:0.5rem 1rem; border-radius:5px;}
+    footer a:hover{background: var(--yellow); color:var(--dark); transform:scale(1.1);}
+    .socials{margin-top:1rem; display:flex; justify-content:center; gap:1rem;}
+    .socials a{font-size:1.5rem;}
+
+    /* FLOATING ICONS */
+    .float-icons{position:fixed; bottom:20px; right:20px; display:flex; flex-direction:column; gap:10px;}
+    .float-icons a{width:50px; height:50px; display:flex; justify-content:center; align-items:center; border-radius:50%; color:#fff; font-size:24px; animation:bounce 2s infinite; transition: all 0.3s ease;}
+    .whatsapp{background:var(--green);}
+    .email{background:var(--yellow);}
+    .whatsapp:hover{background:#25D366;}
+    .email:hover{background:#ffcb42;}
+    @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+    @media(max-width:768px){
+      nav ul{flex-direction:column; position:absolute; top:60px; right:10px; background:#fff; display:none; padding:1rem;}
+      nav ul.show{display:flex;}
+      .menu{display:block; cursor:pointer;}
+      .type-hero{font-size:2rem;}
+      .services-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .about-preview .text-content { padding: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PRELOADER -->
+  <div id="splash">
+    <div class="slideshow">
+      <img src="images/som 6.jpg" alt="Solar panel view">
+      <img src="images/som 5.jpg" alt="Somclete technologist at work">
+      <img src="images/som 7.jpg" alt="inverter">
+      <img src="images/som 1.jpg" alt="at work">
+    </div>
+    <img src="images/somclete technologies logo.jpg" alt="Somclete Logo" class="logo">
+    <h1>Somclete Technologies</h1>
+    <button id="enterBtn">Enter Site</button>
+  </div>
+
+  <!-- NAV -->
+  <header>
+    <nav>
+      <div class="logo-box">
+        <img src="images/somclete technologies logo.jpg" alt="Logo">
+        <h2>Somclete Technologies</h2>
+      </div>
+      <div class="menu" onclick="toggleMenu()">☰</div>
+      <ul id="nav-links">
+        <li><a href="#home" style="background:var(--green);color:#fff;">Home</a></li>
+        <li><a href="about.html#about">About</a></li>
+        <li><a href="services.html#services">Services</a></li>
+        <li><a href="contact.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="images/som 4.jpg" alt="we at work">
+      <img src="images/som 7.jpg" alt="solar panels">
+    </div>
+    <h1 class="type-hero" id="typeHero"></h1>
+    <p>Say goodbye to power outages and high bills. Somclete provides 24/7 solar solutions designed for homes, businesses, and communities.</p>
+    <a href="contact.html" class="dynamic-btn">Contact Us</a>
+  </section>
+
+  <!-- ABOUT PREVIEW -->
+  <section id="about">
+    <h2 class="section-title">Who We Are</h2>
+    <div class="container about-preview">
+      <div class="text-content">
+        <p>
+          <strong>Somclete Technologies</strong> is Nigeria’s trusted solar solutions provider. 
+          We specialize in designing, installing, and maintaining solar systems that deliver 
+          <span style="color:var(--green);">reliable</span>, 
+          <span style="color:var(--yellow);">sustainable</span>, 
+          and <span style="color:var(--lemon);">affordable</span> energy 
+          for homes, businesses, and communities.
+        </p>
+        <a href="about.html" class="dynamic-btn">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="services-section container">
+    <h2>What We Offer</h2>
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <div class="flip-card" data-index="0">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/som 5.jpg" alt="Solar Panel Installation"></div>
+          <div class="flip-back">
+            <h3>Solar Panel Installation</h3>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="flip-card" data-index="1">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/my 4.jpg" alt="Inverter Installation"></div>
+          <div class="flip-back">
+            <h3>Inverter & Battery</h3>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="flip-card" data-index="2">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="images/my 1.jpg" alt="CCTV Installation"></div>
+          <div class="flip-back">
+            <h3>CCTV Installation</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="services-all-btn">
+      <a href="services.html" class="dynamic-btn">See All Services</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonial active"><p>"Somclete changed my life. 24/7 light!"</p><h4>- Chinedu, Rivers State</h4></div>
+    <div class="testimonial"><p>"Affordable and reliable solar street lights."</p><h4>- Ada, Anambra State</h4></div>
+    <div class="testimonial"><p>"Professional service, highly recommend."</p><h4>- Dr Amadi, Imo State</h4></div>
+
+    <div class="stats">
+      <div class="stat"><i class="fas fa-users"></i><h3 id="clients">0</h3><p>Happy Clients</p></div>
+      <div class="stat"><i class="fas fa-map-marked-alt"></i><h3 id="states">0</h3><p>States Covered</p></div>
+      <div class="stat"><i class="fas fa-check-circle"></i><h3 id="delivered">0</h3><p>Projects Delivered</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© <span id="year"></span> Somclete Technologies. Powered by Renewable Energy.</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="socials">
+      <a href="https://x.com/somcletetech?t=IXe3TEoZNfLHE3na4wXrIw&s=09"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.tiktok.com/@somecletetechnologies?_t=ZS-903NqR8C0ig&_r=1"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </footer>
+
+
+  <!-- FLOAT ICONS -->
+  <div class="float-icons">
+    <a href="https://wa.me/2349132421387" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="mailto:amaobivictor@gmail.com" class="email"><i class="fas fa-envelope"></i></a>
+  </div>
+
+  <script>
+    // PRELOADER (Show only on first visit)
+    const splash = document.getElementById('splash');
+    const hasVisited = localStorage.getItem('visitedSomclete');
+
+    if (hasVisited) {
+      splash.style.display = "none"; // Skip preloader on repeat visits
+    } else {
+      document.getElementById('enterBtn').addEventListener('click', () => {
+        splash.style.opacity = '0';
+        splash.style.transition = 'opacity 1s ease';
+        setTimeout(() => splash.remove(), 1000);
+        localStorage.setItem('visitedSomclete', 'true'); // Mark first visit
+      });
+    }
+
+    // Mobile Nav
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('show');
+    }
+
+    // Testimonials slider
+    let index = 0;
+    const testi = document.querySelectorAll('.testimonial');
+    setInterval(() => {
+      testi[index].classList.remove('active');
+      index = (index + 1) % testi.length;
+      testi[index].classList.add('active');
+    }, 4000);
+
+    // Smooth Counters
+    function animateCounter(id, end, duration = 100) {
+      let obj = document.getElementById(id);
+      let start = 0;
+      let range = end - start;
+      let current = start;
+      let increment = end > start ? 1 : -1;
+      let stepTime = Math.abs(Math.floor(duration / range));
+      let timer = setInterval(() => {
+        current += increment;
+        obj.textContent = current;
+        if (current === end) clearInterval(timer);
+      }, stepTime);
+    }
+
+    window.addEventListener('load', () => {
+      animateCounter("clients", 1023, 100);
+      animateCounter("states", 5, 2000);
+      animateCounter("delivered", 200, 150);
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // Typing + Color Zoom Effect for Hero Heading
+    const text = "Power Your World with Clean Solar Energy";
+    const typeHero = document.getElementById("typeHero");
+    let i = 0, isDeleting = false;
+
+    function typeEffect() {
+      typeHero.textContent = text.substring(0, i);
+
+      // Add zoom + color effects
+      if (!isDeleting) {
+        typeHero.style.color = i % 2 === 0 ? "var(--yellow)" : "var(--lemon)";
+        typeHero.style.transform = i % 5 === 0 ? "scale(1.2)" : "scale(1)";
+      }
+
+      if (!isDeleting && i < text.length) {
+        i++;
+        setTimeout(typeEffect, 120);
+      } else if (isDeleting && i > 0) {
+        i--;
+        setTimeout(typeEffect, 50);
+      } else {
+        isDeleting = !isDeleting;
+        setTimeout(typeEffect, 1200);
+      }
+    }
+
+    typeEffect();
+
+    // Sequential flip for service cards
+    const flipCards = document.querySelectorAll('.flip-card');
+    let currentIndex = 0;
+
+    function flipNext() {
+      // Reset all cards to front side
+      flipCards.forEach(card => card.classList.remove('auto-flip'));
+
+      // Flip the current card
+      if (flipCards[currentIndex]) {
+        flipCards[currentIndex].classList.add('auto-flip');
+      }
+
+      // Move to next card
+      currentIndex = (currentIndex + 1) % flipCards.length;
+
+      // Schedule the next flip after a delay
+      setTimeout(flipNext, 3000); // 3 seconds delay between flips
+    }
+
+    // Start the sequence
+    flipNext();
+
+    // Footer year
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>

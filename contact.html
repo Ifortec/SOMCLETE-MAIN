@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Somclete Technologies - Get in touch with us for solar panels, inverters, street lights, CCTV, renewable energy consulting, and more.">
+  <title>Contact Us | Somclete Technologies</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --sun: #FFB300;
+      --lemon: #F6C85F;
+      --light: #FFF7D6;
+      --green: #1E7A4B;
+      --dark: #0f1720;
+      --muted: #f3f5f4;
+      --max-width: 1200px;
+    }
+
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      color:var(--dark); 
+      background: linear-gradient(135deg, var(--light), #ffffff);
+      line-height:1.7;
+    }
+    a {text-decoration:none; color:inherit;}
+    img {max-width:100%; display:block;}
+    .container {max-width:var(--max-width); margin:auto; padding:0 1rem;}
+
+    /* NAV */
+    header {position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); z-index: 1000; border-bottom: 1px solid #eee;}
+    nav {display:flex; justify-content:space-between; align-items:center; padding:1rem;}
+    .logo-box {display:flex; align-items:center; gap:10px;}
+    .logo-box img {width:40px;}
+    nav h2 {color: var(--green); font-weight:700;}
+    nav ul {list-style:none; display:flex; gap:1rem;}
+    nav a {
+      font-weight:600; color:var(--green); padding:0.5rem 0.8rem;
+      border-radius:8px; transition: all 0.3s ease;
+    }
+    nav a:hover {background: var(--green); color:#fff;}
+    .menu {display:none;}
+
+    /* HERO */
+    .contact-hero {
+      height: 50vh;
+      background: linear-gradient(135deg, var(--green), var(--sun));
+      color:#fff;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      text-align:center; padding:2rem; position:relative; overflow:hidden;
+    }
+    .contact-hero h1 {
+      font-size:2.8rem;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      animation: fadeInDown 1.5s ease;
+    }
+    .contact-hero p {
+      max-width:700px;
+      margin-top:1rem;
+      font-size:1.1rem;
+      animation: fadeInUp 2s ease;
+    }
+
+    /* Dynamic Button */
+.dynamic-btn {
+  margin-top:1.5rem;
+  padding:0.9rem 1.7rem; 
+  border:none; 
+  border-radius:50px; 
+  font-weight:bold; 
+  color:#fff; 
+  cursor:pointer; 
+  background:var(--sun);
+  background-size: 600% 600%;
+  animation: gradientFlash 3s ease infinite, scalePulse 2s ease-in-out infinite;
+  box-shadow: 0 0 15px rgba(255,255,255,0.5);
+  transition: all 0.3s ease;
+}
+.dynamic-btn:hover {
+  background: var(--green);
+  color:#fff;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  transform: scale(1.1);
+}
+@keyframes gradientFlash {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes scalePulse {
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+
+    @keyframes fadeInDown {0%{opacity:0;transform:translateY(-30px);}100%{opacity:1;transform:translateY(0);} }
+    @keyframes fadeInUp {0%{opacity:0;transform:translateY(30px);}100%{opacity:1;transform:translateY(0);} }
+
+    
+    /* CONTACT SECTION */
+    .contact-section {
+      padding:4rem 1rem;
+      display:grid; gap:2rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      align-items:start;
+    }
+    .contact-info {
+      background:#fff;
+      padding:2rem;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);
+      animation: float 3s ease-in-out infinite, bgPulse 8s infinite alternate;
+      transition: all 0.4s ease;
+    }
+    .contact-info:hover {
+      transform: scale(1.03);
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+    @keyframes float {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+    @keyframes bgPulse {
+      0% {background: #fff;}
+      100% {background: #fdfbe9;}
+    }
+    .contact-info h2 {
+      color:var(--green);
+      margin-bottom:1rem;
+      font-size:1.8rem;
+      position:relative;
+    }
+    .contact-info h2::after {
+      content:"";
+      position:absolute;
+      bottom:-8px; left:0;
+      width:60px; height:3px;
+      background:var(--sun);
+    }
+    .contact-info p {margin:0.8rem 0; font-size:1rem; display:flex; align-items:center; gap:10px;}
+    .contact-info i {color:var(--sun); font-size:1.2rem;}
+
+    /* FORM */
+    .contact-form {
+      background:linear-gradient(135deg, #ffffff, var(--light));
+      padding:2rem;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);
+      transition: background 0.4s ease;
+    }
+    .contact-form:hover {
+      background:linear-gradient(135deg, var(--lemon), #fff);
+    }
+    .contact-form h2 {
+      color:var(--green);
+      margin-bottom:1rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width:100%;
+      padding:0.8rem;
+      margin:0.6rem 0;
+      border:1px solid #ccc;
+      border-radius:8px;
+      transition: all 0.3s ease;
+      font-family:inherit;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color:var(--green);
+      box-shadow:0 0 6px rgba(30,122,75,0.3);
+      outline:none;
+    }
+    .contact-form button {
+      background:var(--green);
+      color:#fff;
+      padding:0.8rem 1.5rem;
+      border:none;
+      border-radius:8px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition: all 0.3s ease;
+    }
+    .contact-form button:hover {
+      background:var(--sun);
+      color:var(--dark);
+      transform:scale(1.05);
+    }
+
+    /* WHY CONTACT US */
+    .why-contact {
+      padding:4rem 1rem;
+      text-align:center;
+    }
+    .why-contact h2 {
+      color:var(--green);
+      font-size:2rem;
+      margin-bottom:2rem;
+      position:relative;
+    }
+    .why-contact h2::after {
+      content:"";
+      position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+      width:80px; height:3px;
+      background:var(--sun);
+    }
+    .cards {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap:1.5rem;
+      margin-top:2rem;
+    }
+    .card {
+      background:#fff;
+      padding:2rem;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow:hidden;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% {transform: scale(1);}
+      50% {transform: scale(1.05);}
+    }
+    .card::before {
+      content:"";
+      position:absolute;
+      top:0; left:-100%;
+      width:100%; height:100%;
+      background:linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: all 0.5s ease;
+    }
+    .card:hover::before {left:100%;}
+    .card i {
+      font-size:2rem;
+      color:var(--green);
+      margin-bottom:1rem;
+      transition: transform 0.4s ease;
+    }
+    .card:hover i {transform: rotate(15deg) scale(1.2);}
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      background:linear-gradient(135deg, var(--light), #fff);
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* FOOTER */
+    footer{background:var(--dark); color:#fff; padding:2rem 1rem; text-align:center;}
+    footer .footer-links{margin:1rem 0; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;}
+    footer a{color:#fff; transition:0.3s; padding:0.5rem 1rem; border-radius:5px;}
+    footer a:hover{background: var(--yellow); color:var(--dark); transform:scale(1.1);}
+    .socials{margin-top:1rem; display:flex; justify-content:center; gap:1rem;}
+    .socials a{font-size:1.5rem;}
+
+    /* FLOATING ICONS */
+    .float-icons {
+      position:fixed; bottom:20px; right:20px;
+      display:flex; flex-direction:column; gap:12px; z-index:1000;
+    }
+    .float-icons a {
+      width:50px; height:50px;
+      display:flex; justify-content:center; align-items:center;
+      border-radius:50%; color:#fff; font-size:24px;
+      animation:bounce 2s infinite; transition: all 0.3s ease;
+    }
+    @keyframes bounce {0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);} }
+
+    .whatsapp {background:#25D366;}
+    .whatsapp:hover {background:#128C7E;}
+    .email {background:var(--sun);}
+    .email:hover {background:#ffcb42;}
+    .xicon {background:#000;}
+    .xicon:hover {background:#444;}
+    .tiktok {background:#010101;}
+    .tiktok:hover {background:linear-gradient(45deg,#ff0050,#00f2ea);}
+
+    /* Notifications */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--green);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.4s ease;
+      z-index: 2000;
+    }
+    .notification.show {opacity: 1; transform: translateY(0);}
+    .notification.error {background: crimson;}
+
+    @media(max-width:768px){
+      nav ul {flex-direction:column; position:absolute; top:60px; right:10px; background:#fff; display:none; padding:1rem;}
+      nav ul.show {display:flex;}
+      .menu {display:block; cursor:pointer;}
+      .contact-hero h1 {font-size:2rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <nav>
+      <div class="logo-box">
+        <img src="C:\Users\HomePC\Desktop\somclete main\somclete technologies logo.jpg" alt="Logo">
+        <h2>Somclete Technologies</h2>
+      </div>
+      <div class="menu" onclick="toggleMenu()">☰</div>
+      <ul id="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="about.html#about">About</a></li>
+        <li><a href="services.html#services">Services</a></li>
+        <li><a href="contact.html#contact" style="background:var(--green);color:#fff;">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <h1>Contact Us</h1>
+    <p>Let’s work together to power your world with clean and sustainable energy solutions.</p>
+    <a href="index.html#home" class="dynamic-btn">Back to Home</a>
+</section>
+
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section container">
+    <!-- Info -->
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p><i class="fas fa-map-marker-alt"></i> FUTO, Owerri, Imo State, Nigeria</p>
+      <p><i class="fas fa-phone"></i> +234 913 242 1387</p>
+      <p><i class="fas fa-envelope"></i> info@somcletetech.com</p>
+
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="tel" id="phone" placeholder="Your Phone" required>
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- WHY CONTACT -->
+  <section class="why-contact container">
+    <h2>Why Reach Out?</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-headset"></i>
+        <h3>24/7 Support</h3>
+        <p>Our experts are always available to guide you with the right solar solutions.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-handshake"></i>
+        <h3>Partnership</h3>
+        <p>We love collaborations! Partner with us to create sustainable energy projects.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-lightbulb"></i>
+        <h3>Consultation</h3>
+        <p>Need advice on energy-saving solutions? Our team is ready to assist you.</p>
+      </div>
+    </div>
+  </section>
+
+ <!-- FOOTER -->
+  <footer>
+    <p>© <span id="year"></span> Somclete Technologies. Powered by Renewable Energy.</p>
+    <div class="footer-links">
+      <a href="index.html#home">Home</a>
+      <a href="about.html#about">About</a>
+      <a href="services.html#services">Services</a>
+      <a href="contact.html#contact">Contact</a>
+    </div>
+    <div class="socials">
+      <a href="https://x.com/somcletetech?t=IXe3TEoZNfLHE3na4wXrIw&s=09"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.tiktok.com/@somecletetechnologies?_t=ZS-903NqR8C0ig&_r=1"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </footer>
+
+  <!-- FLOATING ICONS -->
+  <div class="float-icons">
+    <a href="https://wa.me/2349132421387" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="mailto:amaobivictor@gmail.com" class="email"><i class="fas fa-envelope"></i></a>
+    <a href="https://x.com/somcletetech?t=IXe3TEoZNfLHE3na4wXrIw&s=09" class="xicon"><i class="fab fa-x-twitter"></i></a>
+    <a href="https://www.tiktok.com/@somecletetechnologies?_t=ZS-903NqR8C0ig&_r=1" class="tiktok"><i class="fab fa-tiktok"></i></a>
+  </div>
+
+  <script>
+    // Mobile Nav
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('show');
+    }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ✅ Notifications
+    function showNotification(message, type = "success") {
+      let notification = document.createElement("div");
+      notification.className = `notification ${type}`;
+      notification.textContent = message;
+      document.body.appendChild(notification);
+
+      setTimeout(() => notification.classList.add("show"), 100);
+      setTimeout(() => {
+        notification.classList.remove("show");
+        setTimeout(() => notification.remove(), 500);
+      }, 3000);
+    }
+
+    // ✅ Email validation
+    function isValidEmail(email) {
+      let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailPattern.test(email);
+    }
+
+    // ✅ Phone validation (8–15 digits only)
+    function isValidPhone(phone) {
+      let phonePattern = /^[0-9]{8,15}$/;
+      return phonePattern.test(phone);
+    }
+
+    // ✅ Phone formatter (8–15 digits only)
+    function formatPhone(phone) {
+      phone = phone.replace(/\s+/g, ""); // remove spaces
+      if (phone.startsWith("+")) {
+        return phone;
+      } else if (phone.startsWith("0")) {
+        return "+234" + phone.substring(1);
+      } else if (/^[0-9]{8,15}$/.test(phone)) {
+        return "+234" + phone;
+      }
+      return phone;
+    }
+
+    // WhatsApp form submission
+    document.getElementById("contactForm").addEventListener("submit", function(event){
+      event.preventDefault();
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let message = document.getElementById("message").value.trim();
+
+      phone = formatPhone(phone);
+
+      if (!name || !email || !phone || !message) {
+        showNotification("❌ Please fill in all required fields.", "error");
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        showNotification("❌ Please enter a valid email address.", "error");
+        return;
+      }
+
+      if (!isValidPhone(phone.replace("+", ""))) {
+        showNotification("❌ Please enter a valid phone number (8–15 digits).", "error");
+        return;
+      }
+
+      let whatsappNumber = "2349132421387";
+      let whatsappMessage = `Hello Somclete Technologies,%0A
+Name: ${name}%0A
+Email: ${email}%0A
+Phone: ${phone}%0A
+Message: ${message}`;
+
+      let url = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+      window.open(url, "_blank");
+
+      showNotification("✅ Message prepared! Redirecting to WhatsApp...", "success");
+      document.getElementById("contactForm").reset();
+    });
+  </script>
+</body>
+</html>
